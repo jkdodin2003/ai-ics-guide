@@ -1,0 +1,38 @@
+{
+  "_readme": [
+    "示例文件：复制一份改名为 catalog.json，放到程序（.exe）同目录，点软件左下角「配置与数据 → 重新加载配置」即可生效。",
+    "演示 4 种常见操作：追加新仓库、把新仓库加进场景、覆盖已有条目的某个字段、隐藏一个条目。",
+    "按 id 匹配：id 已存在 = 只覆盖你写出来的字段；id 不存在 = 追加为新条目。链接必须以 https:// 开头，文件保存为 UTF-8。"
+  ],
+  "resources": [
+    {
+      "id": "my-new-skill",
+      "name": "（示例）我的新开源工控 Skill",
+      "shortName": "我的新 Skill",
+      "categories": ["plc"],
+      "brand": "示例品牌",
+      "sourceType": "author",
+      "kind": "Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "对应的原厂软件名称",
+      "compat": ["适配型号 A", "适配型号 B"],
+      "summary": "一句话讲清它能干什么（会写进一键部署提示词）",
+      "description": "卡片上显示的详细说明，可以写得比 summary 更完整。",
+      "githubUrl": "https://github.com/你的账号/你的仓库",
+      "tags": ["示例", "搜索关键词"]
+    },
+    {
+      "id": "eplan-mcp",
+      "summary": "（示例）只覆盖这一条的用途说明，其余字段保持内置内容不变"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scene-inovance",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "inovance-autoshop-mcp", "my-new-skill"]
+    }
+  ],
+  "agents": [
+    { "id": "antigravity", "hidden": true }
+  ]
+}

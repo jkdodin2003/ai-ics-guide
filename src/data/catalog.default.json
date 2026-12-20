@@ -1,0 +1,603 @@
+{
+  "version": "1.0.0",
+  "app": {
+    "title": "AI 工控实战向导",
+    "subtitle": "从选 Agent 到项目验收全流程",
+    "authorGithub": "https://github.com/jkdodin2003",
+    "authorName": "jkdodin2003"
+  },
+  "regions": [
+    {
+      "id": "cn",
+      "title": "国内直连板块",
+      "tag": "国内直连推荐",
+      "summary": "国内网络直连可用，注册即可开用，中文工控需求理解自然流畅，适合作为大多数工程师的起步首选。"
+    },
+    {
+      "id": "global",
+      "title": "国际主流板块",
+      "tag": "国际主流",
+      "summary": "工程推理与工具生态兼容性出色；各款对账号与使用环境的要求不同，请按自身条件挑选最合适的一款。"
+    }
+  ],
+  "agents": [
+    {
+      "id": "doubao-work",
+      "region": "cn",
+      "name": "豆包工作版",
+      "shortName": "豆包工作版",
+      "vendor": "字节跳动",
+      "monogram": "豆",
+      "badges": ["国内直连推荐", "零门槛上手"],
+      "envHint": "国内网络直连可用",
+      "summary": "字节跳动推出的桌面端 AI 工作助手，支持本地文件理解、任务拆解与办公协同，国内网络直连，界面直观，适合初次接触 AI Agent 的工控新人快速上手。",
+      "officialUrl": "https://www.doubao.com/",
+      "tips": ["Windows 也可在 Microsoft Store 搜索「豆包工作」直接安装"]
+    },
+    {
+      "id": "workbuddy",
+      "region": "cn",
+      "name": "WorkBuddy（腾讯）",
+      "shortName": "WorkBuddy",
+      "vendor": "腾讯",
+      "monogram": "WB",
+      "badges": ["国内直连推荐", "桌面工作台"],
+      "envHint": "国内网络直连可用",
+      "summary": "腾讯推出的全场景 AI 智能体桌面工作台，支持多任务自主规划、操作本地文件、接入各类 Skills / MCP 工具，中文工控需求理解自然流畅。",
+      "officialUrl": "https://www.workbuddy.ai/",
+      "tips": ["亦支持通过 Microsoft Store / 腾讯软件中心安装"]
+    },
+    {
+      "id": "deepseek-harness",
+      "region": "cn",
+      "name": "DeepSeek Harness（DSH）",
+      "shortName": "DeepSeek Harness",
+      "vendor": "DeepSeek",
+      "monogram": "DS",
+      "badges": ["国内直连推荐", "开源插件生态"],
+      "envHint": "国内网络直连可用",
+      "summary": "DeepSeek 官方开源的“一切皆插件” Agent 框架，扩展性极强，配合大量开源工控 Skill / MCP 使用非常顺手。支持命令行启动 Web 界面，也可搭配社区桌面客户端开箱即用。",
+      "officialUrl": "https://www.deepseek.com/harness/",
+      "repoUrl": "https://github.com/deepseek-ai/deepseek-harness",
+      "links": [
+        { "label": "社区桌面启动器 · deepseek-harness-desktop", "url": "https://github.com/agent-earth/deepseek-harness-desktop" },
+        { "label": "社区 Windows 启动器 · dsh-launcher", "url": "https://github.com/Wanbinyu/dsh-launcher" }
+      ],
+      "commands": [
+        { "label": "命令行启动 Web 界面（需已装 Node.js）", "command": "npx @deepseek-ai/dsh web" }
+      ]
+    },
+    {
+      "id": "codex",
+      "region": "global",
+      "name": "OpenAI Codex",
+      "shortName": "Codex",
+      "vendor": "OpenAI",
+      "monogram": "Cx",
+      "badges": ["高推荐", "环境要求较低"],
+      "envHint": "对本地运行环境要求较低",
+      "summary": "OpenAI 官方推出的编程与工程 Agent（提供桌面端、IDE 插件与 CLI），对本机环境配置要求相对较低、上手门槛平缓，对各类工控 MCP 与 Skill 兼容性表现优秀。",
+      "officialUrl": "https://chatgpt.com/codex",
+      "repoUrl": "https://github.com/openai/codex",
+      "companionTools": [
+        { "name": "Codex 历史会话查找器（作者开源 · Windows）", "url": "https://github.com/jkdodin2003/codex-session-finder" }
+      ],
+      "commands": [
+        { "label": "npm 安装 CLI（需已装 Node.js）", "command": "npm install -g @openai/codex" }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "region": "global",
+      "name": "Google Antigravity",
+      "shortName": "Antigravity",
+      "vendor": "Google",
+      "monogram": "AG",
+      "badges": ["中等推荐", "全功能 Agent IDE"],
+      "envHint": "对谷歌账号及使用环境有一定要求",
+      "summary": "Google 推出的新一代 Agentic 桌面工作台与 IDE，原生可视化交互体验完整、插件与多视图协作能力强；适合具备谷歌账号条件的用户作为主力环境。",
+      "officialUrl": "https://antigravity.google"
+    },
+    {
+      "id": "claude-code",
+      "region": "global",
+      "name": "Anthropic Claude Code",
+      "shortName": "Claude Code",
+      "vendor": "Anthropic",
+      "monogram": "CC",
+      "badges": ["高阶开发者向", "深度工程推理"],
+      "envHint": "适合熟悉命令行与标准开发环境的工程师",
+      "summary": "Anthropic 官方推出的终端优先型 Agent 工具，代码架构理解与复杂多步骤推理能力出色；更偏命令行工作流，对账号及本地开发环境基础有一定要求，适合有命令行经验的进阶工程师。",
+      "officialUrl": "https://claude.com/product/claude-code",
+      "docsUrl": "https://docs.anthropic.com/en/docs/claude-code",
+      "commands": [
+        { "label": "Windows · WinGet 安装", "command": "winget install Anthropic.ClaudeCode" },
+        { "label": "npm 安装（需已装 Node.js）", "command": "npm install -g @anthropic-ai/claude-code" }
+      ]
+    }
+  ],
+  "categories": [
+    { "id": "general", "label": "通用必装 Skill", "hint": "强烈建议先装", "short": "通用必装", "icon": "sparkles", "tone": "violet" },
+    { "id": "plc", "label": "PLC 编程 MCP", "short": "PLC", "icon": "cpu", "tone": "blue" },
+    { "id": "hmi", "label": "触摸屏 HMI MCP & Skill", "short": "HMI", "icon": "monitor", "tone": "teal" },
+    { "id": "eplan", "label": "电气图纸 EPLAN", "short": "EPLAN", "icon": "zap", "tone": "orange" },
+    { "id": "efficiency", "label": "效率周边", "short": "效率", "icon": "gauge", "tone": "slate" }
+  ],
+  "searchHints": ["西门子", "三菱", "汇川", "信捷", "威纶通", "昆仑通态", "普洛菲斯", "EPLAN", "土豆姐"],
+  "resources": [
+    {
+      "id": "in-your-own-words",
+      "name": "需求复述对齐 Skill",
+      "shortName": "需求复述对齐 Skill",
+      "code": "in-your-own-words",
+      "categories": ["general"],
+      "brand": "土豆姐 pstack",
+      "sourceType": "community",
+      "kind": "Skill",
+      "essential": true,
+      "stageTag": "开工前对齐",
+      "summary": "开工前让 AI 先用大白话复述目标、交付物与边界约束，确认双方同频后再动手，避免做完才发现跑偏",
+      "description": "来自「土豆姐」（Lauren Tan / poteto）开源工程方法集 pstack。在 AI 真正动手写程序或画图前，让 AI 先用大白话复述它理解的目标、交付物与边界约束，确认双方完全同频再开工，彻底避免“做完才发现跑偏”。",
+      "githubUrl": "https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words",
+      "links": [
+        { "label": "所属合集 pstack", "url": "https://github.com/cursor/plugins/tree/main/pstack" }
+      ],
+      "deployNote": "这是 cursor/plugins 仓库 pstack 合集里的一个 Skill 子目录，把这一个 Skill 装进当前 Agent 的 skills 目录即可",
+      "tags": ["土豆姐", "poteto", "Lauren Tan", "pstack", "需求对齐", "复述", "通用", "必装"]
+    },
+    {
+      "id": "create-verification-skill",
+      "name": "实证验收 Skill",
+      "shortName": "实证验收 Skill",
+      "code": "create-verification-skill",
+      "categories": ["general"],
+      "brand": "土豆姐 pstack",
+      "sourceType": "community",
+      "kind": "Skill",
+      "essential": true,
+      "stageTag": "完工后验收",
+      "summary": "完工后引导 AI 建立可执行的验收检查与实证证据链（编译结果、报错清零、点表核对、文件回读/截图），杜绝“口头说搞定了”",
+      "description": "来自「土豆姐」（Lauren Tan / poteto）pstack 体系。引导 AI 根据真实项目建立可执行的验收检查与实证证据链（编译结果、报错清零、点表核对、文件回读/截图证明），杜绝“口头说搞定了”，交付更放心。",
+      "githubUrl": "https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill",
+      "links": [
+        { "label": "验收范例参考", "url": "https://github.com/poteto/verification-skill-example" },
+        { "label": "所属合集 pstack", "url": "https://github.com/cursor/plugins/tree/main/pstack" }
+      ],
+      "deployNote": "这是 cursor/plugins 仓库 pstack 合集里的一个 Skill 子目录，把这一个 Skill 装进当前 Agent 的 skills 目录即可；验收写法可参考 https://github.com/poteto/verification-skill-example",
+      "tags": ["土豆姐", "poteto", "Lauren Tan", "pstack", "验收", "verification", "通用", "必装"]
+    },
+    {
+      "id": "inovance-autoshop-mcp",
+      "name": "汇川 AutoShop PLC MCP & Skill",
+      "shortName": "汇川 AutoShop MCP",
+      "categories": ["plc"],
+      "brand": "汇川 Inovance",
+      "sourceType": "author",
+      "kind": "MCP + CLI + Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "汇川 AutoShop",
+      "compat": ["H5U", "Easy500", "Easy300", "H3U", "H2U", "H1U", "ITU7000"],
+      "summary": "汇川 AutoShop PLC 零界面无头 MCP、CLI 与 Agent Skill，支持工程编程与 HMI 点表导出",
+      "description": "面向汇川 AutoShop（H5U / Easy500 / Easy300 / H3U / H2U / H1U / ITU7000）的零界面无头 MCP、CLI 与 Agent Skill，支持工程编程与 HMI 点表导出。",
+      "githubUrl": "https://github.com/jkdodin2003/inovance-autoshop-mcp",
+      "tags": ["汇川", "Inovance", "AutoShop", "H5U", "Easy500", "Easy300", "H3U", "H2U", "H1U", "ITU7000", "PLC", "点表"]
+    },
+    {
+      "id": "xinje-automation-mcp",
+      "name": "信捷 PLC & HMI 自动化 MCP & Skill",
+      "shortName": "信捷 PLC & HMI MCP",
+      "categories": ["plc", "hmi"],
+      "brand": "信捷 Xinje",
+      "sourceType": "author",
+      "kind": "MCP + Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "信捷 XDPPro 与 TouchWin 编辑软件",
+      "compat": ["XDPPro 梯形图 / C 块 / ST", "TouchWin .txp"],
+      "summary": "信捷 XDPPro PLC 与 TouchWin 触摸屏无头 MCP 与 AI Skill，一套仓库打通信捷控屏一体化开发",
+      "description": "信捷 XDPPro PLC（支持梯形图 / C 块 / ST）与 TouchWin 触摸屏（.txp）无头 MCP 与 AI Skill，一套仓库打通信捷控屏一体化开发。",
+      "githubUrl": "https://github.com/jkdodin2003/xinje-automation-mcp",
+      "tags": ["信捷", "Xinje", "XDPPro", "TouchWin", "XD", "PLC", "HMI", "触摸屏", "控屏一体"]
+    },
+    {
+      "id": "proface-gpproex-mcp",
+      "name": "普洛菲斯 GP-Pro EX HMI MCP & Skill",
+      "shortName": "普洛菲斯 GP-Pro EX MCP",
+      "categories": ["hmi"],
+      "brand": "普洛菲斯 Pro-face",
+      "sourceType": "author",
+      "kind": "MCP + CLI + Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "Pro-face GP-Pro EX",
+      "compat": ["GP-Pro EX .prx / .prxe", "231 款屏", "132 种 PLC 驱动"],
+      "summary": "Pro-face GP-Pro EX 触摸屏工程无头 MCP、CLI 与 Skill，覆盖 231 款屏与 132 种 PLC 驱动，支持原厂检错与转换校验",
+      "description": "面向 Pro-face GP-Pro EX（.prx / .prxe）的无头 MCP、CLI 与 Skill，覆盖 231 款触摸屏机型与 132 种 PLC 驱动，支持原厂检错与转换校验。",
+      "githubUrl": "https://github.com/jkdodin2003/proface-gpproex-mcp",
+      "tags": ["普洛菲斯", "Pro-face", "Proface", "GP-Pro EX", "GP-ProEX", "HMI", "触摸屏"]
+    },
+    {
+      "id": "eplan-electrical-schematic-skill",
+      "name": "EPLAN Electric P8 电气图纸 AI Skill",
+      "shortName": "EPLAN 电气图纸 Skill",
+      "categories": ["eplan"],
+      "brand": "EPLAN",
+      "sourceType": "author",
+      "kind": "Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "EPLAN Electric P8（2022–2027）",
+      "compat": ["Electric P8 2022–2027", "GB / IEC 图框"],
+      "summary": "EPLAN Electric P8 工业级电气原理图 AI Skill，无头 .NET API 出图、GB/IEC 国标图框对齐、防碰撞布局与 5 道验收门禁",
+      "description": "面向 EPLAN Electric P8（2022–2027）的工业级电气原理图 AI Skill，支持无头 .NET API 出图、GB/IEC 国标图框对齐、防碰撞布局及 5 道零误差验收门禁。",
+      "githubUrl": "https://github.com/jkdodin2003/eplan-electrical-schematic-skill",
+      "tags": ["EPLAN", "Electric P8", "P8", "电气图纸", "原理图", "GB", "IEC", "出图"]
+    },
+    {
+      "id": "codex-session-finder",
+      "name": "Codex 历史会话查找器",
+      "shortName": "Codex 历史会话查找器",
+      "categories": ["efficiency"],
+      "brand": "Codex",
+      "sourceType": "author",
+      "kind": "桌面小工具",
+      "compat": ["Windows", "Codex"],
+      "summary": "Windows 本地快速搜索 Codex 历史项目对话，支持单字/关键词检索与 CLI 一键接续",
+      "description": "Windows 本地快速搜索 Codex 历史项目对话记录（支持单字/关键词检索与 CLI 一键接续），做多个工控项目切换时极省时间。",
+      "githubUrl": "https://github.com/jkdodin2003/codex-session-finder",
+      "tags": ["Codex", "会话", "历史", "搜索", "Windows", "效率"]
+    },
+    {
+      "id": "automation-engineering-workbench",
+      "name": "西门子 TIA Portal 自动化工作台 MCP",
+      "shortName": "博途自动化工作台 MCP",
+      "categories": ["plc"],
+      "brand": "西门子博途",
+      "sourceType": "community",
+      "kind": "MCP + 桌面工作台",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "西门子 TIA Portal（博途）",
+      "compat": ["V14 SP1", "V15.1", "V16–V21", "PLCSIM"],
+      "summary": "西门子博途 MCP 与 Windows 桌面工作台，支持 PLC/HMI 读写分析、离线交叉引用、I/O 核对、梯形图视图与 PLCSIM 虚拟调试，写入可预览审批",
+      "description": "支持 TIA Portal V14 SP1 / V15.1 / V16–V21 的 MCP 与 Windows 桌面工作台，支持 PLC/HMI 读写分析、离线交叉引用、I/O 核对、梯形图视图、PLCSIM 虚拟调试，且每次写入均支持预览与人工审批审计。",
+      "githubUrl": "https://github.com/asckye/automation-engineering-workbench",
+      "tags": ["西门子", "Siemens", "博途", "TIA Portal", "TIA", "Openness", "S7-1200", "S7-1500", "PLCSIM", "PLC"]
+    },
+    {
+      "id": "tia-portal-openness-mcp",
+      "name": "西门子 TIA Portal Openness MCP",
+      "shortName": "博途 Openness MCP",
+      "categories": ["plc"],
+      "brand": "西门子博途",
+      "sourceType": "community",
+      "kind": "MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "西门子 TIA Portal V20 / V21",
+      "compat": ["V20 / V21", "STEP 7", "WinCC Unified"],
+      "summary": "博途 V20/V21 预构建 MCP 运行时，无需手写 Openness 代码即可让 AI 创建工程、生成 PLC/HMI 程序并执行编译诊断",
+      "description": "面向 TIA Portal V20 / V21（STEP 7 & WinCC Unified）的预构建 MCP 运行时，无需手写 Openness 代码即可让 AI 创建工程、生成 PLC/HMI 程序并执行编译诊断。",
+      "githubUrl": "https://github.com/bulaofen0036-coder/TIA_Portal_Openness_MCP",
+      "tags": ["西门子", "Siemens", "博途", "TIA Portal", "TIA", "Openness", "V20", "V21", "WinCC Unified", "S7-1200", "S7-1500", "PLC"]
+    },
+    {
+      "id": "smart200-microwin-mcp",
+      "name": "西门子 S7-200 SMART MicroWIN MCP",
+      "shortName": "SMART200 MicroWIN MCP",
+      "categories": ["plc"],
+      "brand": "西门子 SMART200",
+      "sourceType": "community",
+      "kind": "MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "STEP 7-Micro/WIN SMART",
+      "compat": ["Micro/WIN SMART", "AWL", "离线 V2 工程"],
+      "summary": "STEP 7-Micro/WIN SMART 自动化 MCP 服务，支持引擎注入自动化、AWL 部署与三门禁校验，以及离线 V2 工程解析",
+      "description": "面向 STEP 7-Micro/WIN SMART 的自动化 MCP 服务，支持引擎注入自动化、AWL 部署与三门禁校验，以及离线 V2 工程解析。",
+      "githubUrl": "https://github.com/bulaofen0036-coder/Smart200-MicroWIN-MCP",
+      "tags": ["西门子", "Siemens", "SMART", "SMART200", "S7-200 SMART", "MicroWIN", "AWL", "PLC"]
+    },
+    {
+      "id": "smart200mcp",
+      "name": "西门子 S7-200 SMART MCP（Smart200MCP）",
+      "shortName": "Smart200MCP",
+      "categories": ["plc"],
+      "brand": "西门子 SMART200",
+      "sourceType": "community",
+      "kind": "MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "STEP 7-Micro/WIN SMART",
+      "compat": ["Micro/WIN SMART", "轻量上手"],
+      "summary": "轻量级开源 MCP，让 AI 直接操作 STEP 7-Micro/WIN SMART，适合 SMART 200 小型控制项目快速上手",
+      "description": "轻量级让 AI 直接操作 STEP 7-Micro/WIN SMART 的开源 MCP 项目，适合配合 SMART 200 小型控制项目快速上手。",
+      "githubUrl": "https://github.com/xzcnmb/Smart200MCP",
+      "tags": ["西门子", "Siemens", "SMART", "SMART200", "S7-200 SMART", "MicroWIN", "STEP7", "PLC"]
+    },
+    {
+      "id": "gxworks-agent",
+      "name": "三菱 GX Works2 / GX Works3 MCP & Skill",
+      "shortName": "三菱 gxworks-agent",
+      "categories": ["plc"],
+      "brand": "三菱 Mitsubishi",
+      "sourceType": "community",
+      "kind": "MCP + Skill + 工作台",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "三菱 GX Works2 / GX Works3",
+      "compat": ["GX Works2", "GX Works3", "梯形图 / ST / FBD / SFC"],
+      "summary": "三菱 PLC 原生对象级读写与工程工作台，支持梯形图/ST/FBD/SFC 生成与编辑、编译诊断、结构化事实图谱与确定性校验",
+      "description": "三菱 PLC 原生对象级读写与工程工作台，支持梯形图 / ST / FBD / SFC 生成与编辑、编译诊断、结构化事实图谱、CPU 感知检索与确定性校验。",
+      "githubUrl": "https://github.com/Arienax/gxworks-agent",
+      "tags": ["三菱", "Mitsubishi", "GX Works", "GX Works2", "GX Works3", "FX3U", "FX5U", "iQ-R", "梯形图", "ST", "SFC", "PLC"]
+    },
+    {
+      "id": "weintek-easybuilder-mcp",
+      "name": "威纶通 EasyBuilder Pro MCP（SuperEBPro）",
+      "shortName": "威纶通 SuperEBPro MCP",
+      "categories": ["hmi"],
+      "brand": "威纶通 Weintek",
+      "sourceType": "community",
+      "kind": "MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "威纶通 EasyBuilder Pro",
+      "compat": ["EasyBuilder Pro", "JavaScript 交互"],
+      "summary": "威纶通 EasyBuilder Pro MCP 服务，支持原生触摸屏工程生成、画面风格美化重排、JavaScript 交互集成与离线校验",
+      "description": "面向威纶通 EasyBuilder Pro 的 MCP 服务，支持原生触摸屏工程生成、画面风格美化重排、JavaScript 交互集成与离线校验。",
+      "githubUrl": "https://github.com/qocfick-dotcom/weintek-easybuilder-mcp",
+      "tags": ["威纶通", "Weintek", "Weinview", "EasyBuilder Pro", "EBPro", "SuperEBPro", "HMI", "触摸屏"]
+    },
+    {
+      "id": "ebpro-hmi-toolkit",
+      "name": "威纶通 EBPro HMI 工具包",
+      "shortName": "威纶通 EBPro 工具包",
+      "categories": ["hmi"],
+      "brand": "威纶通 Weintek",
+      "sourceType": "community",
+      "kind": "Skill + MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "威纶通 EasyBuilder Pro",
+      "compat": ["EasyBuilder Pro", "点表 / 编译 / 模拟截图"],
+      "summary": "EasyBuilder Pro HMI 技能包，覆盖点表生成、工程检查、编译验证、模拟截图采集与 MCP 接入",
+      "description": "EasyBuilder Pro HMI 技能包，覆盖点表生成、工程检查、编译验证、模拟截图采集与 MCP 接入。",
+      "githubUrl": "https://github.com/taozhejun/ebpro-hmi-toolkit",
+      "tags": ["威纶通", "Weintek", "EasyBuilder Pro", "EBPro", "点表", "HMI", "触摸屏"]
+    },
+    {
+      "id": "mcgs-engineering-skill",
+      "name": "昆仑通态 MCGS 工程编辑 Skill（Stu / Pro）",
+      "shortName": "昆仑通态 MCGS 工程编辑 Skill",
+      "categories": ["hmi"],
+      "brand": "昆仑通态 MCGS",
+      "sourceType": "community",
+      "kind": "Skill",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "昆仑通态 McgsStu / McgsPro 组态软件",
+      "compat": ["McgsStu .MCS", "McgsPro .MCP", "不限大小版本"],
+      "summary": "覆盖 McgsStu（.MCS）与 McgsPro（.MCP）的工程编辑技能，统一离线环境编辑，Pro 支持在线热接入原生组态",
+      "description": "覆盖 McgsStu（.MCS）与 McgsPro（.MCP）的工程编辑技能，支持统一离线环境编辑及 Pro 在线热接入原生组态，不限定软件大小版本。",
+      "githubUrl": "https://github.com/SuperWater925/mcgs-engineering-skill",
+      "tags": ["昆仑通态", "MCGS", "McgsStu", "McgsPro", "组态", "HMI", "触摸屏"]
+    },
+    {
+      "id": "mcgspro-hmi",
+      "name": "昆仑通态 McgsPro HMI 工具包",
+      "shortName": "昆仑通态 McgsPro 工具包",
+      "categories": ["hmi"],
+      "brand": "昆仑通态 MCGS",
+      "sourceType": "community",
+      "kind": "工具包",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "昆仑通态 McgsPro 组态软件",
+      "compat": ["McgsPro .MCP", "JSON / HTML 原型", "PLC 点表"],
+      "summary": "基于 JSON 工程描述或带标注的 HTML 原型快速生成 McgsPro 触摸屏工程（.MCP），支持窗口编辑与 PLC 点表导出",
+      "description": "支持基于 JSON 工程描述或带标注的 HTML 原型快速生成 McgsPro 触摸屏工程（.MCP），支持窗口编辑与 PLC 点表导出。",
+      "githubUrl": "https://github.com/taozhejun/mcgspro-hmi",
+      "tags": ["昆仑通态", "MCGS", "McgsPro", "组态", "点表", "HMI", "触摸屏"]
+    },
+    {
+      "id": "eplan-mcp",
+      "name": "EPLAN Electric P8 / Pro Panel MCP",
+      "shortName": "EPLAN MCP",
+      "categories": ["eplan"],
+      "brand": "EPLAN",
+      "sourceType": "community",
+      "kind": "MCP",
+      "requiresOriginalSoftware": true,
+      "originalSoftwareName": "EPLAN Electric P8 / Pro Panel",
+      "compat": ["Electric P8", "Pro Panel", "审批 + 审计日志"],
+      "summary": "通过 EPLAN .NET API 让 AI 安全地查询、绘图、生成报表与导出 PDF，写入操作逐次审批并留审计日志",
+      "description": "通过 EPLAN .NET API 让 AI 安全地查询、绘图、生成报表与导出 PDF，写入操作具备逐次审批与审计日志。可与作者的 eplan-electrical-schematic-skill 配合使用。",
+      "githubUrl": "https://github.com/asckye/eplan-mcp",
+      "tags": ["EPLAN", "Electric P8", "Pro Panel", "电气图纸", "原理图", "报表", "PDF"]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scene-siemens-tia",
+      "title": "西门子博途 PLC 项目",
+      "subtitle": "S7-1200 / S7-1500",
+      "icon": "cpu",
+      "category": "PLC",
+      "platform": "西门子 S7-1200 / S7-1500（TIA Portal 博途）",
+      "exampleProject": "三工位搬运机械手控制系统",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "automation-engineering-workbench", "tia-portal-openness-mcp"],
+      "focusChecklist": [
+        "硬件组态与目标 CPU / 博途版本一致",
+        "DB / FB / FC 块结构清晰合理",
+        "交叉引用无冲突，I/O 地址与点表对齐",
+        "博途软件编译零报错",
+        "PLCSIM 虚拟调试跑通主流程与联锁"
+      ]
+    },
+    {
+      "id": "scene-smart200",
+      "title": "西门子 S7-200 SMART 小型 PLC 项目",
+      "subtitle": "STEP 7-Micro/WIN SMART",
+      "icon": "cpu",
+      "category": "PLC",
+      "platform": "西门子 S7-200 SMART（STEP 7-Micro/WIN SMART）",
+      "exampleProject": "小型皮带输送线启停与计数控制",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "smart200-microwin-mcp", "smart200mcp"],
+      "focusChecklist": [
+        "V / M / I / Q 寄存器地址无冲突",
+        "符号表注释完整",
+        "AWL / 逻辑校验通过",
+        "急停与安全复位逻辑正确"
+      ]
+    },
+    {
+      "id": "scene-mitsubishi",
+      "title": "三菱 PLC 项目",
+      "subtitle": "FX3U / FX5U / iQ-R",
+      "icon": "cpu",
+      "category": "PLC",
+      "platform": "三菱 FX5U（GX Works3）",
+      "exampleProject": "自动贴标机控制系统",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "gxworks-agent"],
+      "focusChecklist": [
+        "X / Y / M / D 软元件分配不重叠",
+        "梯形图 / ST 语法与目标 CPU 型号匹配",
+        "GX Works 编译诊断 0 错误"
+      ]
+    },
+    {
+      "id": "scene-inovance",
+      "title": "汇川 PLC 项目",
+      "subtitle": "H5U / Easy500 / H3U",
+      "icon": "cpu",
+      "category": "PLC",
+      "platform": "汇川 H5U（AutoShop）",
+      "exampleProject": "单轴送料定位控制系统",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "inovance-autoshop-mcp"],
+      "focusChecklist": [
+        "AutoShop 工程机型与硬件 IO 配置正确",
+        "变量表与软元件映射无冲突",
+        "程序编译校验零报错",
+        "配套 HMI 标签点表导出完整"
+      ]
+    },
+    {
+      "id": "scene-xinje",
+      "title": "信捷 PLC + 触摸屏一体化项目",
+      "subtitle": "XDPPro + TouchWin",
+      "icon": "cable",
+      "category": "PLC + HMI",
+      "platform": "信捷 XD 系列 PLC（XDPPro）+ 信捷触摸屏（TouchWin）",
+      "exampleProject": "恒压供水泵组控屏一体化系统",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "xinje-automation-mcp"],
+      "focusChecklist": [
+        "XDPPro 梯形图 / C 块 / ST 逻辑正确",
+        "TouchWin .txp 画面控件绑定正确",
+        "控屏变量地址 100% 一致"
+      ]
+    },
+    {
+      "id": "scene-hmi",
+      "title": "触摸屏 HMI 画面工程",
+      "subtitle": "威纶通 / 昆仑通态 / 普洛菲斯",
+      "icon": "monitor",
+      "category": "HMI",
+      "platform": "威纶通触摸屏（EasyBuilder Pro）",
+      "exampleProject": "灌装线触摸屏操作画面",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "weintek-easybuilder-mcp", "ebpro-hmi-toolkit"],
+      "variants": [
+        {
+          "id": "weintek",
+          "label": "威纶通",
+          "platform": "威纶通触摸屏（EasyBuilder Pro）",
+          "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "weintek-easybuilder-mcp", "ebpro-hmi-toolkit"]
+        },
+        {
+          "id": "mcgs",
+          "label": "昆仑通态",
+          "platform": "昆仑通态触摸屏（McgsPro / McgsStu）",
+          "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "mcgs-engineering-skill", "mcgspro-hmi"]
+        },
+        {
+          "id": "proface",
+          "label": "普洛菲斯",
+          "platform": "普洛菲斯触摸屏（GP-Pro EX）",
+          "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "proface-gpproex-mcp"]
+        }
+      ],
+      "focusChecklist": [
+        "屏幕型号与分辨率匹配",
+        "PLC 通信驱动及点表地址一致",
+        "主画面 / 手动 / 参数 / 报警页完整",
+        "按钮状态回显与操作权限确认",
+        "原厂检错与模拟截图验收"
+      ]
+    },
+    {
+      "id": "scene-eplan",
+      "title": "EPLAN Electric P8 电气原理图成套出图",
+      "subtitle": "原理图 · 端子排 · BOM",
+      "icon": "zap",
+      "category": "EPLAN",
+      "platform": "EPLAN Electric P8（按本机已装版本填写，例如 2024）",
+      "exampleProject": "风机星三角启动控制柜",
+      "recommendedResourceIds": ["in-your-own-words", "create-verification-skill", "eplan-electrical-schematic-skill", "eplan-mcp"],
+      "focusChecklist": [
+        "GB / IEC 国标图框对齐",
+        "主回路 / 控制回路 / PLC I/O 页规范",
+        "器件代号与线号不重不漏",
+        "端子排与 BOM 清单一致",
+        "防碰撞布局及 PDF 导出视觉核验"
+      ]
+    }
+  ],
+  "sop": {
+    "placeholders": {
+      "projectName": "【请填写项目名称，例如：三工位搬运机械手控制系统】",
+      "platform": "【请填写，例如：西门子 S7-1200（博途）+ 威纶通触摸屏】",
+      "requirements": "【请粘贴工艺流程、动作时序、安全联锁或直接拖入文档/Excel 点表】",
+      "tools": "【请填写对应工具，例如：汇川 AutoShop MCP / 三菱 gxworks-agent / EPLAN Skill & MCP】"
+    },
+    "focusFormats": {
+      "align": "\n   本项目请特别讲清楚：{{items}}；",
+      "execute": "\n   本项目每个关键阶段都要把好这几关：{{items}}；",
+      "verify": "\n   本项目专用校验项（每一项都要给出证据）：\n{{list}}"
+    },
+    "stages": [
+      {
+        "id": "align",
+        "order": 1,
+        "phase": "开工前",
+        "title": "先对齐需求",
+        "skillId": "in-your-own-words",
+        "why": "工控项目最怕“AI 没听懂工艺、联锁逻辑或点位约束，闷头写完一堆返工”。先让 AI 把需求复述一遍，十分钟的对齐能省下半天的返工。",
+        "guide": [
+          "把客户的技术协议、IO 点表、控制要求发给 Agent；",
+          "明确要求它先用 in-your-own-words 把需求用大白话复述一遍，列出所有假设与待确认点；",
+          "在你回复“确认无误，可以开工”之前，禁止它写正式程序 / 画正式图。"
+        ],
+        "template": "我现在要做一个工控项目：{{projectName}}。\n目标平台与软件是：{{platform}}。\n以下是我的工艺要求 / IO 点表 / 参考资料：\n{{requirements}}\n\n在正式动手写程序或画图之前，请先执行 in-your-own-words（用你自己的话复述）：\n1. 用清晰的大白话总结你要帮我解决什么问题、最终需要交付哪些具体文件；\n2. 列出你理解的核心控制逻辑、安全急停/互锁条件以及软硬件约束；{{focusAlign}}\n3. 如果我给的条件里有模糊、冲突或缺失的地方（比如未明确传感器常开/常闭、急停复位逻辑、通信地址等），请一次性列出来向我提问确认；\n4. 在我明确回复“确认无误，可以开工”之前，先不要直接生成最终工程文件。"
+      },
+      {
+        "id": "execute",
+        "order": 2,
+        "phase": "执行中",
+        "title": "调用工控 Skill / MCP 干活",
+        "skillId": null,
+        "why": "不同品牌工控软件的工程结构、校验规则完全不同，必须明确告诉 Agent“用刚装好的哪个 MCP / Skill，严格按原厂规范一步步推进”。",
+        "guide": [
+          "需求确认后，选择本次项目对应的工控工具（可在左侧选择，自动填入模板）；",
+          "要求 Agent 先检查本机原厂软件与 MCP 连接状态；",
+          "再分模块生成，边做边用原厂编译 / 校验功能自检。"
+        ],
+        "template": "刚才的需求复述我都确认没问题，现在正式开工！\n本次项目请调用我们已经部署好的{{tools}}来执行：\n1. 先检查本机对应的原厂软件和 MCP/Skill 工具是否连接正常，如果环境有缺漏请直接帮我排查并告诉我怎么处理；\n2. 严格按照刚才确认的需求和点表分模块推进（比如先建硬件组态与变量表/符号表，再写主逻辑与报警联锁，最后生成对应画面或图纸）；\n3. 每完成一个关键阶段，都先调用原厂编译或工具自带的校验功能跑一遍，遇到报错直接根据报错日志自己修好，不要把带编译报错的半成品交给我；{{focusExecute}}\n4. 全部生成完后，把生成的文件路径和每个模块实现的功能清单汇总发给我。"
+      },
+      {
+        "id": "verify",
+        "order": 3,
+        "phase": "完工后",
+        "title": "实证验收交付",
+        "skillId": "create-verification-skill",
+        "why": "工控项目交付讲究严谨，绝不能只听 AI 嘴上说“已经做好了”。用土豆姐的验收方法，逼出可核查的“硬证据”。",
+        "guide": [
+          "在收尾阶段触发验收流程（create-verification-skill）；",
+          "要求 AI 对照最初的工艺需求、IO 点表、急停联锁与原厂编译日志逐项核验；",
+          "让它列出“已验证通过项 + 证据”和“仍需人工上电 / 真机复核项”。"
+        ],
+        "template": "现在项目初版已经完成，请不要急着结束，帮我用严格验收（verification）的思路对这次的所有交付物做一轮全面验收：\n1. 对照我们一开始确认的需求清单、IO 点表和安全联锁要求，逐条核对有没有漏点、错地址、逻辑死锁或未覆盖的异常工况；{{focusVerify}}\n2. 重新运行原厂编译检查 / 工程校验工具 / 仿真或截图回读，把真实的零报错结果或核验证据展示给我（不要只口头说“没问题”）；\n3. 如果验收过程中查出任何缺陷、警告或命名/排版不规范的地方，直接原地修复并重新跑一遍验收直到通过；\n4. 最后给我输出一份简洁明了的《项目验收结论》，写清楚：已验证通过了哪些项、交付文件都在哪里、以及我拿到现场真机调试前还需要人工重点确认哪几件事。"
+      }
+    ]
+  },
+  "prompts": {
+    "deploy": "你好！请帮我把下面这些我选中的开源工控工具 / Skill 部署到当前这台电脑和你的环境里，我要用它们来做工控项目：\n\n{{items}}\n\n请你按下面的保姆级步骤帮我一步步搞定：\n1. 先仔细阅读每个链接里的 README 和安装说明，搞清楚它是 MCP 服务还是 Skill 技能包，以及需要哪些前置依赖（比如 Python、Node.js、.NET 或本机对应的工控原厂软件）；\n2. 自动帮我克隆仓库、安装依赖、完成配置注册（如果是 MCP 请配好并注册进当前 Agent，如果是 Skill 请安装到对应的 skills 目录）；\n3. 安装过程中如果遇到环境缺失、依赖报错、权限或路径问题，请你先尽量自己排查解决；如果确实需要我本机安装某个原厂软件或手动点确认，请用大白话告诉我具体要下载什么、点哪里；\n4. 每部署完一个，请立刻做一次可用性自检测试，确认工具能正常被你调用、不报错；\n5. 全部搞定后，用一张简单的清单告诉我：哪些已经部署成功并测试通过、还有哪些需要我配合处理，以及接下来我怎么一句话触发它们开始干活。"
+  }
+}
