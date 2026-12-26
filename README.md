@@ -1,4 +1,10 @@
-# AI 工控实战向导
+# AI 工控实战向导 (`ai-ics-guide`)
+
+**简体中文** | [English](./README.en.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Built With](https://img.shields.io/badge/Tauri%20v2-React%2019%20%2B%20TypeScript-0A66C2.svg)](#技术栈)
+[![Platforms](https://img.shields.io/badge/Platform-Windows%20Portable%2FSetup%20%7C%20macOS%20Universal-success.svg)](https://github.com/jkdodin2003/ai-ics-guide/releases/latest)
 
 > 从选 Agent 到项目验收全流程 · 作者开源主页：<https://github.com/jkdodin2003>
 
@@ -105,3 +111,16 @@ build-win.ps1                 Windows 本地一键构建
 - 所有外部链接一律调用系统默认浏览器打开，只允许 `http(s)://`，应用窗口内不会跳转到外部网站。
 - 文案对所有 AI 工具保持客观中立，只描述各自适用场景与环境要求。
 - 只收录已公开的开源仓库；新增内容通过 `catalog.json` 扩展。
+
+---
+
+## 🌐 工业自动化 AI 开源生态全家桶（`jkdodin2003`）
+
+| 开源项目 | 领域与核心能力 |
+| :--- | :--- |
+| **[`ai-ics-guide`](https://github.com/jkdodin2003/ai-ics-guide)**（本仓库） | AI 工控实战向导桌面软件：勾选工控 MCP/Skill 一键生成部署提示词与 SOP |
+| **[`inovance-autoshop-mcp`](https://github.com/jkdodin2003/inovance-autoshop-mcp)** | 汇川 PLC（H5U/Easy/H3U）零界面无头 MCP + 原厂编译 + HMI 点表导出 |
+| **[`xinje-automation-mcp`](https://github.com/jkdodin2003/xinje-automation-mcp)** | 信捷 PLC（XDPPro 梯形图/C/ST）与 TouchWin 触摸屏（`.txp`）无头双 MCP |
+| **[`proface-gpproex-mcp`](https://github.com/jkdodin2003/proface-gpproex-mcp)** | 普洛菲斯 Pro-face GP-Pro EX（`.prx`/`.prxe`）231 机型无头 HMI MCP |
+| **[`eplan-electrical-schematic-skill`](https://github.com/jkdodin2003/eplan-electrical-schematic-skill)** | EPLAN Electric P8（2.7–2.9 & 2022–2027）原生 API 电气图纸与老图改造技能 |
+| **[`autocad-electrical-schematic-skill`](https://github.com/jkdodin2003/autocad-electrical-schematic-skill)** | AutoCAD / ACADE（2020–2027+）无头电气原理图、改图与柜体布局技能 |
